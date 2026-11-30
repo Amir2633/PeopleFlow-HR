@@ -45,6 +45,18 @@ PeopleFlow HR repository/
 5. Restart/reload OpenCode or start a new session from the repository root.
 6. Check that the command and agents are discovered. Use OpenCode's agent/command picker if needed.
 
+## Run in your browser (GitHub Codespaces)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Amir2633/PeopleFlow-HR?quick_start=true)
+
+Click the badge above to launch a ready-to-use dev environment in your browser. Once the codespace loads:
+
+```bash
+dotnet run --project src/PeopleFlow.AppHost/PeopleFlow.AppHost.csproj
+```
+
+Then open the **Blazor Web** endpoint from the Aspire dashboard (port 5100).
+
 ## The single command
 
 From the PeopleFlow repository root, run:

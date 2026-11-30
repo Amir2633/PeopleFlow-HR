@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: Y
+          MSSQL_SA_PASSWORD: YourStrong!Passw0rd
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P YourStrong!Passw0rd -Q 'SELECT 1' -C"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      TEST_DB_CONNECTION_STRING: "Server=localhost,1433;Database=PeopleFlowTest;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;MultipleActiveResultSets=True"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Restore
+        run: dotnet restore PeopleFlow.HR.sln
+
+      - name: Build
+        run: dotnet build PeopleFlow.HR.sln --no-restore
+
+      - name: Test (Domain)
+        run: dotnet run --project tests/PeopleFlow.Domain.Tests/PeopleFlow.Domain.Tests.csproj --no-build
+
+      - name: Test (Application)
+        run: dotnet run --project tests/PeopleFlow.Application.Tests/PeopleFlow.Application.Tests.csproj --no-build
+
+      - name: Test (API Integration)
+        run: dotnet run --project tests/PeopleFlow.Api.IntegrationTests/PeopleFlow.Api.IntegrationTests.csproj --no-build

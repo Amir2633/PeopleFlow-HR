@@ -1,0 +1,25 @@
+{
+  "name": "PeopleFlow HR",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:1-11.0",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "dotnet restore PeopleFlow.HR.sln && dotnet build PeopleFlow.HR.sln",
+  "forwardPorts": [13226, 14762, 5099, 5100],
+  "portsAttributes": {
+    "13226": { "label": "Aspire Dashboard", "onAutoForward": "openPreview" },
+    "5100": { "label": "Blazor Web", "onAutoForward": "openPreview" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.dotnet-aspire"
+      ]
+    }
+  },
+  "remoteEnv": {
+    "ASPIRE_USE_SQL_CONTAINER": "true"
+  }
+}
