@@ -1,0 +1,98 @@
+/* PeopleFlow HR theme tokens (canonical: Documentation/04_PeopleFlow_HR_Theme_Styles_and_Animations.md) */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --pf-canvas: #F5F7FA;
+  --pf-surface: #FFFFFF;
+  --pf-surface-subtle: #F0F3F7;
+  --pf-surface-raised: #FFFFFF;
+  --pf-surface-selected: #EAF1F6;
+  --pf-surface-hover: #F6F9FC;
+  --pf-text-primary: #17212E;
+  --pf-text-secondary: #526174;
+  --pf-text-muted: #657386;
+  --pf-text-disabled: #9AA5B3;
+  --pf-text-on-brand: #FFFFFF;
+  --pf-brand: #24577A;
+  --pf-brand-hover: #1E4966;
+  --pf-accent: #08766F;
+  --pf-accent-hover: #08615C;
+  --pf-border: #DCE3EC;
+  --pf-divider: #E8EDF3;
+  --pf-focus: #2F78B7;
+  --pf-overlay: rgb(16 24 40 / 40%);
+  --pf-success: #137A50;
+  --pf-success-bg: #EAF7F0;
+  --pf-success-border: #BDE5CD;
+  --pf-warning: #8A5700;
+  --pf-warning-bg: #FFF7E6;
+  --pf-warning-border: #F2D08A;
+  --pf-danger: #B42318;
+  --pf-danger-bg: #FFF0EF;
+  --pf-danger-border: #F3C1BC;
+  --pf-info: #245EA8;
+  --pf-info-bg: #EEF5FF;
+  --pf-info-border: #C4D8F3;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --pf-canvas: #0B1220;
+  --pf-surface: #111C2A;
+  --pf-surface-subtle: #172436;
+  --pf-surface-raised: #1D2D42;
+  --pf-surface-selected: #1B3448;
+  --pf-surface-hover: #19283A;
+  --pf-text-primary: #EDF3F8;
+  --pf-text-secondary: #BAC6D4;
+  --pf-text-muted: #91A0B3;
+  --pf-text-disabled: #657386;
+  --pf-text-on-brand: #071522;
+  --pf-brand: #89C8EB;
+  --pf-brand-hover: #A5D7F1;
+  --pf-accent: #4FD1C5;
+  --pf-accent-hover: #78E0D6;
+  --pf-border: #2A3A4F;
+  --pf-divider: #223247;
+  --pf-focus: #8ABEFF;
+  --pf-overlay: rgb(0 0 0 / 60%);
+  --pf-success: #61D49A;
+  --pf-success-bg: #102B23;
+  --pf-success-border: #245B45;
+  --pf-warning: #F3C969;
+  --pf-warning-bg: #332812;
+  --pf-warning-border: #725321;
+  --pf-danger: #FF8A80;
+  --pf-danger-bg: #351A1A;
+  --pf-danger-border: #733936;
+  --pf-info: #8ABEFF;
+  --pf-info-bg: #172A43;
+  --pf-info-border: #34567D;
+}
+
+html { font-family: var(--pf-font-latin, "Inter", system-ui, sans-serif); }
+html[lang="ar"] { font-family: var(--pf-font-arabic, "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif); }
+
+body {
+  background: var(--pf-canvas);
+  color: var(--pf-text-primary);
+  margin: 0;
+}
+
+.pf-card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: 12px;
+  padding: 16px 24px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 5%);
+}
+
+.pf-page { padding: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

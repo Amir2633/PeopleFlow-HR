@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PeopleFlow.Domain\PeopleFlow.Domain.csproj" />
+    <ProjectReference Include="..\PeopleFlow.Contracts\PeopleFlow.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

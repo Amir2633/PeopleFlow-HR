@@ -1,0 +1,38 @@
+@page "/login"
+@inject PeopleFlow.Web.Services.AuthService AuthService
+@inject NavigationManager Nav
+
+<PageTitle>Login — PeopleFlow HR</PageTitle>
+
+<MudPaper Class="pa-6 mx-auto mt-8" Style="max-width: 420px;">
+    <MudText Typo="Typo.h5" Class="mb-4">Sign in</MudText>
+
+    @if (!string.IsNullOrEmpty(_error))
+    {
+        <MudAlert Severity="Severity.Error" Class="mb-3">@_error</MudAlert>
+    }
+
+    <MudTextField @bind-Value="_email" Label="Email" Variant="Variant.Outlined" Class="mb-3" />
+    <MudTextField @bind-Value="_password" Label="Password" Variant="Variant.Outlined" InputType="InputType.Password" Class="mb-4" />
+
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" FullWidth="true" OnClick="Submit" Disabled="_busy">
+        @(_busy ? "Signing in..." : "Sign in")
+    </MudButton>
+</MudPaper>
+
+@code {
+    private string _email = "hr@demo.local";
+    private string _password = "DemoPass123!";
+    private string? _error;
+    private bool _busy;
+
+    private async Task Submit()
+    {
+        _busy = true;
+        _error = null;
+        var (ok, err) = await AuthService.LoginAsync(_email, _password);
+        _busy = false;
+        if (ok) Nav.NavigateTo("/", forceLoad: true);
+        else _error = string.IsNullOrWhiteSpace(err) ? "Login failed." : "Login failed.";
+    }
+}

@@ -1,0 +1,11 @@
+@PeopleFlow.Api_HostAddress = http://localhost:5169
+
+GET {{PeopleFlow.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{PeopleFlow.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

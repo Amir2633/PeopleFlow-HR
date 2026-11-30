@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PeopleFlow.ServiceDefaults\PeopleFlow.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\PeopleFlow.Infrastructure\PeopleFlow.Infrastructure.csproj" />
+    <ProjectReference Include="..\PeopleFlow.Application\PeopleFlow.Application.csproj" />
+    <ProjectReference Include="..\PeopleFlow.Contracts\PeopleFlow.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+
+</Project>

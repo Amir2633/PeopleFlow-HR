@@ -1,0 +1,39 @@
+﻿@page "/"
+@inject PeopleFlow.Web.Services.MeService MeService
+@inject NavigationManager Nav
+
+<PageTitle>PeopleFlow HR</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">PeopleFlow HR</MudText>
+
+@if (_loading)
+{
+    <MudText>Loading your profile...</MudText>
+}
+else if (_me is null)
+{
+    <MudText Typo="Typo.h6" Class="mb-2">You are not signed in.</MudText>
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="/login">Sign in</MudButton>
+}
+else
+{
+    <MudText Typo="Typo.h6">Welcome, @_me.Email</MudText>
+    <MudText Class="mb-4">You have @_me.Memberships.Count active company membership(s).</MudText>
+    <MudList T="string">
+        @foreach (var m in _me.Memberships)
+        {
+            <MudListItem Text="@($"{m.Role} — {m.CompanyId}")" />
+        }
+    </MudList>
+}
+
+@code {
+    private PeopleFlow.Contracts.Identity.MeResponse? _me;
+    private bool _loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _me = await MeService.GetAsync();
+        _loading = false;
+    }
+}
